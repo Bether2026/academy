@@ -188,7 +188,7 @@ export async function getAvailablePlans(country: string): Promise<PlanRecord[]> 
   return (data ?? []) as PlanRecord[];
 }
 
-// ── Admin writes (called from webhooks & server actions) ──────────────────────
+// -- Admin writes (called from webhooks & server actions) ----------------------
 
 export async function upsertSubscription(data: {
   studentId: string;

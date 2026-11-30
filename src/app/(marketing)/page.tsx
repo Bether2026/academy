@@ -57,7 +57,7 @@ export default async function HomePage() {
         // contenido propio y estático (sin datos de usuarios); "<" escapado por seguridad
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd()).replace(/</g, "\\u003c") }}
       />
-      {/* ── HERO ─────────────────────────────────────────────────── */}
+      {/* -- HERO --------------------------------------------------- */}
       <section className="relative flex min-h-[88vh] items-center overflow-hidden"
         style={{ background: "oklch(0.17 0.065 265)" }}>
 
@@ -150,7 +150,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── CÓMO FUNCIONA ────────────────────────────────────────── */}
+      {/* -- CÓMO FUNCIONA ------------------------------------------ */}
       <section id="como-funciona" className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 py-20 sm:py-28">
         <div className="max-w-lg">
           <p className="text-xs font-semibold uppercase tracking-widest text-sky-600">Proceso</p>
@@ -181,7 +181,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── PROFESORES ───────────────────────────────────────────── */}
+      {/* -- PROFESORES --------------------------------------------- */}
       <section id="profesores" className="scroll-mt-20 overflow-hidden"
         style={{ background: "linear-gradient(135deg, oklch(0.17 0.065 265) 0%, oklch(0.22 0.07 255) 100%)" }}>
         <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-20 sm:grid-cols-2 sm:py-28">
@@ -205,7 +205,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── PLANES ───────────────────────────────────────────────── */}
+      {/* -- PLANES ------------------------------------------------- */}
       <section id="planes" className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 py-20 sm:py-28">
         <div className="max-w-xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-sky-600">Precios</p>
@@ -218,7 +218,7 @@ export default async function HomePage() {
         <PlansExplorer plans={plans} />
       </section>
 
-      {/* ── FAQ ──────────────────────────────────────────────────── */}
+      {/* -- FAQ ---------------------------------------------------- */}
       <section id="faq" className="scroll-mt-20 bg-secondary/50">
         <div className="mx-auto w-full max-w-3xl px-4 py-20 sm:py-28">
           <p className="text-xs font-semibold uppercase tracking-widest text-sky-600">Preguntas</p>
@@ -240,7 +240,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── CTA FINAL ────────────────────────────────────────────── */}
+      {/* -- CTA FINAL ---------------------------------------------- */}
       <section className="relative overflow-hidden px-4 py-20 sm:py-28">
         {/* Background */}
         <div className="absolute inset-0"

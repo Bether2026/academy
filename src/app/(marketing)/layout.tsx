@@ -14,7 +14,7 @@ const NAV = [
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      {/* ── Nav glassmorphism ── */}
+      {/* -- Nav glassmorphism -- */}
       <header
         className="sticky top-0 z-40 border-b border-white/10"
         style={{
