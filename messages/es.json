@@ -110,6 +110,14 @@
     "paymentPending": "¡Pago recibido! Tu suscripción se activa en minutos.",
     "checkoutBtn": "Suscribirme"
   },
+  "classes": {
+    "cancelBtn": "Cancelar",
+    "cancelConfirmFree": "¿Cancelar esta clase? Es sin costo: la clase vuelve a tu plan.",
+    "cancelConfirmLate": "Faltan menos de {hours} h: si cancelás, la clase se descuenta de tu plan. ¿Cancelar igual?",
+    "cancelYes": "Sí, cancelar",
+    "cancelNo": "No",
+    "cancelling": "Cancelando…"
+  },
   "practice": {
     "title": "Práctica de conversación",
     "subtitle": "Practicá inglés en tiempo real con tu asistente IA.",

@@ -26,9 +26,11 @@ export default async function TeacherAgenda() {
     .single();
   const tz = profile?.timezone ?? "UTC";
 
+  // Filtro explícito por profesor: RLS deja ver todo a un admin que también da clases
   const { data: upcoming } = await supabase
     .from("classes")
     .select("id, scheduled_at, status, meeting_url, teacher_notes, student_id, students:student_id(id, profiles:profile_id(first_name, last_name))")
+    .eq("teacher_id", teacher.id)
     .in("status", ["scheduled", "confirmed"])
     .gte("scheduled_at", new Date().toISOString())
     .order("scheduled_at")
@@ -37,6 +39,7 @@ export default async function TeacherAgenda() {
   const { data: toClose } = await supabase
     .from("classes")
     .select("id, scheduled_at, status, teacher_notes, student_id, students:student_id(id, profiles:profile_id(first_name, last_name))")
+    .eq("teacher_id", teacher.id)
     .in("status", ["scheduled", "confirmed"])
     .lt("scheduled_at", new Date().toISOString())
     .order("scheduled_at", { ascending: false })

@@ -8,7 +8,7 @@ import { fmtInTz } from "@/lib/utils/dates";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { cancelOwnClass } from "../actions";
+import { CancelClassButton } from "./cancel-class-button";
 
 export const metadata: Metadata = { title: "Mis clases" };
 
@@ -32,6 +32,7 @@ export default async function ClassesPage({
   const supabase = await createClient();
 
   const nowIso = new Date().toISOString();
+  const now = Date.parse(nowIso);
   const [{ data: profile }, { data: upcoming }, { data: history }] = await Promise.all([
     supabase.from("profiles").select("timezone").eq("id", user.id).single(),
     supabase
@@ -81,12 +82,11 @@ export default async function ClassesPage({
                       Entrar
                     </Button>
                   )}
-                  <form action={cancelOwnClass}>
-                    <input type="hidden" name="classId" value={c.id} />
-                    <Button size="sm" variant="outline" type="submit">
-                      Cancelar
-                    </Button>
-                  </form>
+                  <CancelClassButton
+                    classId={c.id}
+                    late={new Date(c.scheduled_at).getTime() - now < CLASS_POLICY.freeCancellationHours * 3_600_000}
+                    hours={CLASS_POLICY.freeCancellationHours}
+                  />
                 </div>
               </CardContent>
             </Card>
