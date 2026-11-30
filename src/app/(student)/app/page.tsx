@@ -50,7 +50,7 @@ export default async function StudentDashboard() {
   return (
     <div className="space-y-6">
 
-      {/* ── Greeting ── */}
+      {/* -- Greeting -- */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           {/* Avatar initials */}
@@ -80,7 +80,7 @@ export default async function StudentDashboard() {
         </Button>
       </div>
 
-      {/* ── Stats chips ── */}
+      {/* -- Stats chips -- */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <StatChip
           label="Clases completadas"
@@ -100,7 +100,7 @@ export default async function StudentDashboard() {
         />
       </div>
 
-      {/* ── Próxima clase + Profesor ── */}
+      {/* -- Próxima clase + Profesor -- */}
       <div className="grid gap-4 sm:grid-cols-2">
         {/* Próxima clase */}
         <Card className={`overflow-hidden ${next ? "border-sky-200" : ""}`}>
@@ -185,7 +185,7 @@ export default async function StudentDashboard() {
         </Card>
       </div>
 
-      {/* ── Tareas pendientes ── */}
+      {/* -- Tareas pendientes -- */}
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
@@ -223,7 +223,7 @@ export default async function StudentDashboard() {
         </CardContent>
       </Card>
 
-      {/* ── Quick links ── */}
+      {/* -- Quick links -- */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           { href: "/app/clases", label: "Mis clases", icon: "📅" },

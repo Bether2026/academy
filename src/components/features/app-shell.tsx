@@ -31,7 +31,7 @@ export function AppShell({
 
   return (
     <div className="flex min-h-dvh flex-col bg-secondary/40">
-      {/* ── Header ── */}
+      {/* -- Header -- */}
       <header
         className="sticky top-0 z-40 border-b border-white/8"
         style={{
@@ -71,11 +71,11 @@ export function AppShell({
           </div>
         </div>
 
-        {/* ── Pill nav ── */}
+        {/* -- Pill nav -- */}
         {nav.length > 0 && <AppNav nav={nav} home={home} />}
       </header>
 
-      {/* ── Content ── */}
+      {/* -- Content -- */}
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
     </div>
   );
