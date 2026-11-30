@@ -9,6 +9,9 @@ export type Slot = { startUtc: string; labelDate: string; labelTime: string };
 type AvailabilityRow = { day_of_week: number; start_time: string; end_time: string };
 type BusyRow = { scheduled_at: string; duration_minutes: number };
 
+/** "HH:MM[:SS]" → minutos desde medianoche. */
+const toMinutes = (time: string) => parseInt(time.slice(0, 2), 10) * 60 + parseInt(time.slice(3, 5), 10);
+
 /**
  * Turnos disponibles del profesor para los próximos días.
  * La disponibilidad está guardada en la TZ del profesor; los turnos se
@@ -59,10 +62,11 @@ export async function getAvailableSlots(
     const dateStr = format(dayInTeacherTz, "yyyy-MM-dd");
 
     for (const a of (availability as AvailabilityRow[]).filter((a) => a.day_of_week === weekday)) {
-      // Clases en punto, cada hora, dentro de la franja
-      const startHour = parseInt(a.start_time.slice(0, 2), 10);
-      const endHour = parseInt(a.end_time.slice(0, 2), 10);
-      for (let h = startHour; h < endHour; h++) {
+      // Clases en punto, cada hora; la clase entera tiene que caber en la franja
+      // (franja 09:30–12:00 → turnos 10:00 y 11:00, nunca 09:00)
+      const firstHour = Math.ceil(toMinutes(a.start_time) / 60);
+      const endMinutes = toMinutes(a.end_time);
+      for (let h = firstHour; h * 60 + CLASS_POLICY.classDurationMinutes <= endMinutes; h++) {
         const startUtc = fromZonedTime(`${dateStr} ${String(h).padStart(2, "0")}:00:00`, teacherTz);
         const endUtc = addMinutes(startUtc, CLASS_POLICY.classDurationMinutes);
 
